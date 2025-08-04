@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ID3 Classifier</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>ID3 Decision Tree Classifier</h1>
+        <form id="predictionForm" method="POST" action="/predict">
+            <label for="feature1">Outlook:</label>
+            <select name="feature1" required>
+                <option value="">Select Outlook</option>
+                <option value="Sunny">Sunny</option>
+                <option value="Overcast">Overcast</option>
+                <option value="Rain">Rain</option>
+            </select>
+
+            <label for="feature2">Humidity:</label>
+            <select name="feature2" required>
+                <option value="">Select Humidity</option>
+                <option value="High">High</option>
+                <option value="Normal">Normal</option>
+            </select>
+
+            <label for="feature3">Wind:</label>
+            <select name="feature3" required>
+                <option value="">Select Wind</option>
+                <option value="Strong">Strong</option>
+                <option value="Weak">Weak</option>
+            </select>
+
+            <label for="feature4">Temperature:</label>
+            <select name="feature4" required>
+                <option value="">Select Temperature</option>
+                <option value="Hot">Hot</option>
+                <option value="Mild">Mild</option>
+                <option value="Cool">Cool</option>
+            </select>
+
+            <button type="submit">Predict</button>
+        </form>
+
+        <div id="resultDiv" style="display: none;"></div>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
